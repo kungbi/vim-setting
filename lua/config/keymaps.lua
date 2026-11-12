@@ -7,3 +7,12 @@ vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 vim.keymap.set("n", "<leader>fy", function() vim.fn.setreg("+", vim.fn.expand("%:t")) end, { desc = "Copy filename" })
 vim.keymap.set("n", "<leader>fY", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, { desc = "Copy absolute path" })
+vim.keymap.set("n", "<F6>", function()
+  local path = vim.fn.expand("%:p")
+  local source = path:gsub("%.d%.ts$", ".js")
+  if source == path or vim.fn.filereadable(source) ~= 1 then
+    vim.notify("같은 폴더의 .d.ts 대응 .js 파일이 없습니다", vim.log.levels.WARN)
+    return
+  end
+  vim.cmd.edit(vim.fn.fnameescape(source))
+end, { desc = "Go from .d.ts to .js" })
