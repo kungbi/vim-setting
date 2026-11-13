@@ -4,7 +4,8 @@ Personal Neovim configuration based on [LazyVim](https://github.com/LazyVim/Lazy
 
 ## Requirements
 
-- Neovim >= 0.9
+- Neovim >= 0.12, built with LuaJIT; prefer a stable release. Locally verified with Neovim 0.12.1.
+  The [locked nvim-treesitter revision](https://github.com/nvim-treesitter/nvim-treesitter/blob/4916d6592ede8c07973490d9322f187e07dfefac/README.md#requirements) requires Neovim 0.12 or later.
 - Git
 - [Nerd Font v3](https://www.nerdfonts.com/) (for icons)
 - Node.js (for LSP, Copilot)
@@ -13,10 +14,43 @@ Personal Neovim configuration based on [LazyVim](https://github.com/LazyVim/Lazy
 
 ## Installation
 
+Install Neovim before cloning this configuration. On macOS with [Homebrew](https://github.com/neovim/neovim/blob/master/INSTALL.md#homebrew-on-macos-or-linux):
+
+```bash
+brew install neovim
+```
+
+If Neovim is already installed through Homebrew, use `brew upgrade neovim` to update it.
+
 ```bash
 git clone https://github.com/kungbi/vim-setting ~/.config/nvim
 nvim
 ```
+
+### Check which Neovim starts
+
+The shell chooses the executable before this configuration loads. Cloning this
+repository does not change your shell's `PATH` or aliases. If multiple Neovim
+installations exist, check the executable and version:
+
+```bash
+type -a nvim
+nvim --version
+```
+
+For macOS/Homebrew users who want to select the Homebrew installation explicitly,
+add these lines to `~/.zshrc` (or your shell's equivalent):
+
+```bash
+alias nvim="$(brew --prefix neovim)/bin/nvim"
+alias vim='nvim'
+alias vi='nvim'
+```
+
+Open a new terminal or run `source ~/.zshrc`, then check `nvim --version` again.
+The Homebrew prefix is detected instead of assuming an Apple Silicon or Intel path.
+Inside Neovim, `:echo v:progpath` shows the running executable and `:version` shows
+its version. A `-dev` version identifies a development build.
 
 ## Plugins
 
@@ -27,7 +61,7 @@ nvim
 | [snacks.nvim](https://github.com/folke/snacks.nvim) | File explorer (`<leader>e`) and fuzzy picker |
 | [oil.nvim](https://github.com/stevearc/oil.nvim) | File editing as a buffer |
 | [blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine |
-| [multicursor.nvim](https://github.com/jake-stewart/multicursor.nvim) | Multiple cursors |
+| [vim-visual-multi](https://github.com/mg979/vim-visual-multi) | Multiple cursors |
 | [mini.move](https://github.com/echasnovski/mini.move) | Move lines and blocks |
 | [inc-rename.nvim](https://github.com/smjonas/inc-rename.nvim) | Incremental LSP rename preview |
 
@@ -63,6 +97,21 @@ nvim
 | [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) | Seamless tmux/nvim pane navigation |
 
 ## Key Mappings
+
+### Multiple Cursors
+
+| Key | Action |
+|-----|--------|
+| `<C-n>` | Select the word under the cursor; repeat to add the next occurrence |
+| `n` / `N` | Add the next / previous occurrence while multiple selections are active |
+| `\A` | Select all occurrences (`\`, then uppercase `A`) |
+| `c` | Replace the selected words together |
+| `<Esc>` | Leave insert mode; press again to exit multiple selections |
+
+Selecting an occurrence that is already selected keeps the current position.
+The search count indicator (`nvim-hlslens`) is temporarily disabled during multiple
+selections and restored on exit if it was previously enabled. These settings are
+included in `lua/plugins/multicursor.lua`; they do not require shell aliases.
 
 ### File Explorer
 | Key | Action |
