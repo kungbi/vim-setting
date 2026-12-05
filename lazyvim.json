@@ -1,6 +1,7 @@
 {
   "extras": [
     "lazyvim.plugins.extras.editor.inc-rename",
+    "lazyvim.plugins.extras.editor.neo-tree",
     "lazyvim.plugins.extras.lang.python",
     "lazyvim.plugins.extras.test.core",
     "lazyvim.plugins.extras.util.dot",

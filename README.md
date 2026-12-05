@@ -58,7 +58,8 @@ its version. A `-dev` version identifies a development build.
 
 | Plugin | Description |
 |--------|-------------|
-| [snacks.nvim](https://github.com/folke/snacks.nvim) | File explorer (`<leader>e`) and fuzzy picker |
+| [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) | File explorer (`<leader>e`); single-child folder chains appear on one line |
+| [snacks.nvim](https://github.com/folke/snacks.nvim) | Fuzzy file picker and project search |
 | [oil.nvim](https://github.com/stevearc/oil.nvim) | File editing as a buffer |
 | [blink.cmp](https://github.com/saghen/blink.cmp) | Completion engine |
 | [vim-visual-multi](https://github.com/mg979/vim-visual-multi) | Multiple cursors |

@@ -1,11 +1,8 @@
 return {
   {
     "folke/snacks.nvim",
-    keys = {
-      { "<leader>e", function() Snacks.explorer() end, desc = "File Explorer" },
-    },
     opts = {
-      explorer = { enabled = true, replace_netrw = true },
+      explorer = { enabled = false },
       indent = {
         enabled = true,
         indent = {
@@ -48,19 +45,6 @@ return {
           },
         },
         sources = {
-          explorer = {
-            hidden = true,
-            ignored = true,
-            layout = { layout = { position = "left", width = 35 } },
-            win = {
-              list = {
-                keys = {
-                  [">"] = function() vim.api.nvim_win_set_width(0, vim.api.nvim_win_get_width(0) + 5) end,
-                  ["<lt>"] = function() vim.api.nvim_win_set_width(0, vim.api.nvim_win_get_width(0) - 5) end,
-                },
-              },
-            },
-          },
           files = {
             hidden = true,
             ignored = true,
