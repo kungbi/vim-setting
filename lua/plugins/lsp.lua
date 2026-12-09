@@ -3,17 +3,13 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        -- Kotlin 파일의 탐색, 진단, 정의 이동 등을 kotlin-language-server로 제공한다.
-        -- LazyVim이 Mason을 통해 서버 설치도 관리한다.
-        kotlin_language_server = {
-          init_options = {
-            storagePath = vim.fn.stdpath("state") .. "/kotlin-language-server",
-          },
-          cmd = {
-            "/usr/bin/env",
-            "JAVA_HOME=/opt/homebrew/opt/openjdk@21",
-            "PATH=/opt/homebrew/opt/openjdk@21/bin:" .. vim.env.PATH,
-            vim.fn.stdpath("data") .. "/mason/bin/kotlin-language-server",
+        -- 기존 fwcd 서버는 설치를 보존하되 자동 시작을 막아 중복 연결을 피한다.
+        kotlin_language_server = { enabled = false },
+        -- 서버 시작과 추가 프로토콜 처리는 kotlin.nvim이 담당한다.
+        kotlin_lsp = {
+          enabled = false,
+          keys = {
+            { "K", function() require("config.kotlin-hover").hover() end, desc = "Kotlin Hover", has = "hover" },
           },
         },
         bashls = {
@@ -45,7 +41,7 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     opts = function(_, opts)
-      vim.list_extend(opts.ensure_installed, { "kotlin" })
+      vim.list_extend(opts.ensure_installed, { "kotlin", "java" })
     end,
   },
 }
