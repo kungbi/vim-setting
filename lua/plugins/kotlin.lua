@@ -1,5 +1,9 @@
 return {
   {
+    "mason-org/mason.nvim",
+    opts = { ensure_installed = { "kotlin-lsp" } },
+  },
+  {
     "AlexandrosAlexiou/kotlin.nvim",
     commit = "1082a1570138fd97f0ad3f28f0f9e830b1989c9e",
     ft = { "kotlin" },
@@ -17,7 +21,7 @@ return {
       dap = { configurations = false },
     },
     config = function(_, opts)
-      -- 설치된 공식 서버를 재사용한다. 셸 설정이나 프로젝트 빌드 파일은 바꾸지 않는다.
+      -- kotlin.nvim은 Mason을 먼저 확인하고, 서버가 없으면 Homebrew 경로를 사용한다.
       vim.env.KOTLIN_LSP_DIR = "/opt/homebrew/opt/kotlin-lsp/libexec"
       vim.env.JAVA_HOME = "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
       vim.env.INTELLIJ_DATA_SHARING = "none"
