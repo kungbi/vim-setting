@@ -10,6 +10,7 @@ return {
       },
       filesystem = {
         group_empty_dirs = true,
+        scan_mode = "deep", -- Group folders before rendering to avoid replacing live Nui siblings.
         filtered_items = {
           hide_dotfiles = false,
           hide_gitignored = false,
