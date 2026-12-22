@@ -35,6 +35,13 @@ in the background. You can use `Space /` as soon as the installation finishes.
 Headless runs skip this step. Without Homebrew, install `ripgrep` with your system
 package manager. Check `:echo exepath('rg')` in Neovim to verify the executable path.
 
+### English input on macOS
+
+Neovim selects the system's English input source when the UI opens, when you
+leave Insert mode, and when you return to Neovim in Normal mode. Switching
+windows while typing in Insert mode preserves your input language. Enable an
+English keyboard such as ABC in macOS settings. No extra utility is required.
+
 ### Check which Neovim starts
 
 The shell chooses the executable before this configuration loads. Cloning this

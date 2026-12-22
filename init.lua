@@ -3,6 +3,7 @@ vim.env.PATH = "/opt/homebrew/bin:/usr/bin:/bin:" .. vim.env.PATH
 -- bootstrap lazy.nvim, LazyVim and your plugins
 require("config.lazy")
 require("config.ripgrep")
+require("config.english-input")
 
 local ts_filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact" }
 local ts_root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" }
