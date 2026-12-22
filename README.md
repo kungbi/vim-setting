@@ -7,6 +7,7 @@ Personal Neovim configuration based on [LazyVim](https://github.com/LazyVim/Lazy
 - Neovim >= 0.12, built with LuaJIT; prefer a stable release. Locally verified with Neovim 0.12.1.
   The [locked nvim-treesitter revision](https://github.com/nvim-treesitter/nvim-treesitter/blob/4916d6592ede8c07973490d9322f187e07dfefac/README.md#requirements) requires Neovim 0.12 or later.
 - Git
+- [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) for project search (`Space /`). Installed automatically with Homebrew when missing.
 - [LazyGit](https://github.com/jesseduffield/lazygit) for the Git interface (`Space g g`)
 - [Nerd Font v3](https://www.nerdfonts.com/) (for icons)
 - Node.js (for LSP, Copilot)
@@ -28,6 +29,11 @@ To update a Homebrew installation of Neovim, run `brew upgrade neovim`.
 git clone https://github.com/kungbi/vim-setting ~/.config/nvim
 nvim
 ```
+
+When you open Neovim, it checks for `rg`. If missing, it runs `brew install ripgrep`
+in the background. You can use `Space /` as soon as the installation finishes.
+Headless runs skip this step. Without Homebrew, install `ripgrep` with your system
+package manager. Check `:echo exepath('rg')` in Neovim to verify the executable path.
 
 ### Check which Neovim starts
 
