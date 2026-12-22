@@ -1,6 +1,8 @@
 -- Keymaps are automatically loaded on the VeryLazy event
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
+vim.keymap.set("n", "0", "^", { desc = "Go to first non-blank character" })
+vim.keymap.set("n", "^", "0", { desc = "Go to start of line" })
 vim.keymap.set("n", "<M-j>", ":m+1<CR>==", { desc = "Move line down" })
 vim.keymap.set("n", "<M-k>", ":m-2<CR>==", { desc = "Move line up" })
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })

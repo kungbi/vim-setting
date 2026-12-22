@@ -11,7 +11,7 @@
 
 ### 개별 플러그인
 - [ ] `stevearc/oil.nvim` — 파일시스템을 버퍼처럼 편집
-- [ ] `nvim-treesitter/nvim-treesitter-context` — 상단 고정 컨텍스트
+- [x] `nvim-treesitter/nvim-treesitter-context` — 상단 고정 컨텍스트
 - [ ] `windwp/nvim-ts-autotag` — JSX/HTML 태그 자동 닫힘
 
 ### AI 통합 (택1)

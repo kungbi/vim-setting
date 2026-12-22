@@ -112,6 +112,13 @@ LazyVim checks for `lazygit` at startup. If either shortcut shows an installatio
 hint, run `:echo exepath('lazygit')` in Neovim. An empty result means you need
 to install LazyGit or add its directory to `PATH`, then restart Neovim.
 
+### Code blocks
+
+| Key | Action |
+|-----|--------|
+| `<leader>ut` | Toggle up to three lines of enclosing code at the top of the window |
+| `<leader>ug` | Toggle colored indent guides and the thick line marking the current block |
+
 ### Multiple Cursors
 
 | Key | Action |
@@ -161,5 +168,6 @@ included in `lua/plugins/multicursor.lua`; they do not require shell aliases.
 - `editor.inc-rename` — Incremental rename
 - `lang.python` — Python support
 - `test.core` — Neotest integration
+- `ui.treesitter-context` — Keep enclosing code visible while scrolling
 - `util.dot` — Dotfile support
 - `util.mini-hipatterns` — Highlight patterns

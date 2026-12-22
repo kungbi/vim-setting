@@ -17,7 +17,15 @@ return {
             "SnacksIndent8",
           },
         },
-        scope = { enabled = true },
+        animate = { enabled = false },
+        scope = {
+          enabled = true,
+          char = "┃",
+          only_current = true,
+          cursor = false,
+          -- Follow the actual indent even when a syntax node only spans the block's contents.
+          treesitter = { enabled = false },
+        },
         chunk = { enabled = false },
       },
       picker = {

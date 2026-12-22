@@ -6,12 +6,13 @@ require("config.lazy")
 local ts_filetypes = { "typescript", "typescriptreact", "javascript", "javascriptreact" }
 local ts_root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" }
 
-local node = vim.fn.exepath("node")
 local tsc = vim.fn.exepath("tsc")
 
-if node ~= "" and tsc ~= "" then
+if tsc == "" then
+  vim.notify("TypeScript 7 LSP requires the TypeScript 7 `tsc` executable", vim.log.levels.WARN)
+else
   vim.lsp.config("ts7", {
-    cmd = { node, tsc, "--lsp", "--stdio" },
+    cmd = { tsc, "--lsp", "--stdio" },
     filetypes = ts_filetypes,
     root_markers = ts_root_markers,
   })

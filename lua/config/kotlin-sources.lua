@@ -1,5 +1,4 @@
--- Prefer cached original Java type sources when the importer omits SOURCES roots.
--- Members, inner classes, missing/ambiguous sources and unsupported layouts keep the server result.
+-- Prefer cached Java sources for types and enum constants. Preserve other server results.
 local M = {}
 local cache = {}
 local type_nodes = {
@@ -65,14 +64,25 @@ local function source_uri(binary_uri)
   return uri, entry:match("([^/]+)%.class$")
 end
 
-local function declaration(source, name)
+local function declaration(source, name, member)
   local parser = vim.treesitter.get_string_parser(source.text, "java")
   local matches = {}
   local function walk(node)
     if type_nodes[node:type()] then
       local identifier = node:field("name")[1]
       if identifier and vim.treesitter.get_node_text(identifier, source.text) == name then
-        matches[#matches + 1] = identifier
+        if not member then
+          matches[#matches + 1] = identifier
+        elseif node:type() == "enum_declaration" then
+          for child in node:field("body")[1]:iter_children() do
+            if child:type() == "enum_constant" then
+              local id = child:field("name")[1]
+              if id and vim.treesitter.get_node_text(id, source.text) == member then
+                matches[#matches + 1] = id
+              end
+            end
+          end
+        end
       end
     end
     for child in node:iter_children() do
@@ -104,7 +114,7 @@ local function prefer_source(client, location)
   if not source then
     return location
   end
-  -- Only remap type declarations. A method/constructor target must retain its own location.
+  -- Check the server's target before changing a definition location.
   local response = client:request_sync("workspace/executeCommand", {
     command = "decompile",
     arguments = { binary_uri },
@@ -113,16 +123,23 @@ local function prefer_source(client, location)
   local line = code and vim.split(code, "\n", { plain = true })[selection.start.line + 1]
   M.last_attempt.compiled_line = line
   local escaped = name:gsub("(%W)", "%%%1")
-  if
-    not line
-    or not line:find("%f[%w](class)%s+" .. escaped .. "%f[%W]")
-      and not line:find("%f[%w]interface%s+" .. escaped .. "%f[%W]")
-      and not line:find("%f[%w]enum%s+" .. escaped .. "%f[%W]")
-      and not line:find("%f[%w]record%s+" .. escaped .. "%f[%W]")
-  then
+  if not line then
     return location
   end
-  local row, col, end_row, end_col = declaration(source, name)
+  local member
+  if
+    not line:find("%f[%w](class)%s+" .. escaped .. "%f[%W]")
+    and not line:find("%f[%w]interface%s+" .. escaped .. "%f[%W]")
+    and not line:find("%f[%w]enum%s+" .. escaped .. "%f[%W]")
+    and not line:find("%f[%w]record%s+" .. escaped .. "%f[%W]")
+  then
+    local col = vim.str_byteindex(line, client.offset_encoding, selection.start.character, false)
+    member = line:sub(col + 1):match("^([%a_][%w_]*)")
+    if not member then
+      return location
+    end
+  end
+  local row, col, end_row, end_col = declaration(source, name, member)
   M.last_attempt.source_row = row
   if not row then
     return location
