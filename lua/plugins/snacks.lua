@@ -53,6 +53,7 @@ return {
           },
         },
         sources = {
+          lsp_implementations = { focus = "list" },
           files = {
             hidden = true,
             ignored = true,
