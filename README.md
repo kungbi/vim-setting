@@ -7,6 +7,7 @@ Personal Neovim configuration based on [LazyVim](https://github.com/LazyVim/Lazy
 - Neovim >= 0.12, built with LuaJIT; prefer a stable release. Locally verified with Neovim 0.12.1.
   The [locked nvim-treesitter revision](https://github.com/nvim-treesitter/nvim-treesitter/blob/4916d6592ede8c07973490d9322f187e07dfefac/README.md#requirements) requires Neovim 0.12 or later.
 - Git
+- [LazyGit](https://github.com/jesseduffield/lazygit) for the Git interface (`Space g g`)
 - [Nerd Font v3](https://www.nerdfonts.com/) (for icons)
 - Node.js (for LSP, Copilot)
 - [luarocks](https://luarocks.org/) + magick (for image rendering)
@@ -14,13 +15,14 @@ Personal Neovim configuration based on [LazyVim](https://github.com/LazyVim/Lazy
 
 ## Installation
 
-Install Neovim before cloning this configuration. On macOS with [Homebrew](https://github.com/neovim/neovim/blob/master/INSTALL.md#homebrew-on-macos-or-linux):
+Install Neovim and LazyGit before cloning this configuration. On macOS, run the following with [Homebrew](https://github.com/neovim/neovim/blob/master/INSTALL.md#homebrew-on-macos-or-linux).
 
 ```bash
-brew install neovim
+brew install neovim lazygit
 ```
 
-If Neovim is already installed through Homebrew, use `brew upgrade neovim` to update it.
+If you already have Neovim, run `brew install lazygit` and restart Neovim.
+To update a Homebrew installation of Neovim, run `brew upgrade neovim`.
 
 ```bash
 git clone https://github.com/kungbi/vim-setting ~/.config/nvim
@@ -98,6 +100,17 @@ its version. A `-dev` version identifies a development build.
 | [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) | Seamless tmux/nvim pane navigation |
 
 ## Key Mappings
+
+### LazyGit
+
+| Key | Action |
+|-----|--------|
+| `Space g g` | Open LazyGit at the Git repository root |
+| `Space g G` | Open LazyGit in Neovim's current working directory |
+
+LazyVim checks for `lazygit` at startup. If either shortcut shows an installation
+hint, run `:echo exepath('lazygit')` in Neovim. An empty result means you need
+to install LazyGit or add its directory to `PATH`, then restart Neovim.
 
 ### Multiple Cursors
 

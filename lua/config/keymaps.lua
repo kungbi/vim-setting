@@ -16,3 +16,15 @@ vim.keymap.set("n", "<F6>", function()
   end
   vim.cmd.edit(vim.fn.fnameescape(source))
 end, { desc = "Go from .d.ts to .js" })
+
+if vim.fn.executable("lazygit") == 0 then
+  local function missing_lazygit()
+    local hint = "LazyGit을 설치하거나 PATH를 확인한 뒤 Neovim을 다시 열어 주세요."
+    if vim.fn.executable("brew") == 1 then
+      hint = hint .. "\n`brew install lazygit`"
+    end
+    vim.notify(hint, vim.log.levels.WARN)
+  end
+  vim.keymap.set("n", "<leader>gg", missing_lazygit, { desc = "LazyGit (install required)" })
+  vim.keymap.set("n", "<leader>gG", missing_lazygit, { desc = "LazyGit (install required)" })
+end
