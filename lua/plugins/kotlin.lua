@@ -28,6 +28,7 @@ return {
       require("kotlin").setup(opts)
       require("config.kotlin-sources").setup()
       require("config.kotlin-hover").setup()
+      require("config.kotlin-unused").setup()
     end,
   },
   {

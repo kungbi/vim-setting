@@ -138,8 +138,9 @@ to install LazyGit or add its directory to `PATH`, then restart Neovim.
 |-----|--------|
 | `<C-n>` | Select the word under the cursor; repeat to add the next occurrence |
 | `n` / `N` | Add the next / previous occurrence while multiple selections are active |
-| `\A` | Select all occurrences (`\`, then uppercase `A`) |
+| `\\A` | Select all occurrences (two backslashes, then uppercase `A`) |
 | `c` | Replace the selected words together |
+| `S)` / `S]` | Wrap each active selection in parentheses / brackets (also works for a single Visual selection) |
 | `<Esc>` | Leave insert mode; press again to exit multiple selections |
 
 Selecting an occurrence that is already selected keeps the current position.

@@ -5,6 +5,12 @@ return {
     opts = {
       default_component_configs = {
         indent = { with_markers = false, with_expanders = false },
+        icon = {
+          folder_closed = "▶",
+          folder_open = "▼",
+          folder_empty = "▷",
+          folder_empty_open = "▽",
+        },
         name = { use_git_status_colors = false },
         git_status = { symbols = { ignored = "" } },
       },
@@ -26,7 +32,7 @@ return {
         },
       },
       window = {
-        width = 35,
+        width = 48,
         mappings = {
           [">"] = function() vim.cmd("vertical resize +5") end,
           ["<"] = function() vim.cmd("vertical resize -5") end,

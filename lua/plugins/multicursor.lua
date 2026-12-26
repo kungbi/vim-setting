@@ -2,6 +2,7 @@ return {
   {
     "mg979/vim-visual-multi",
     branch = "master",
+    dependencies = { { "tpope/vim-surround", branch = "master" } },
     init = function()
       -- Keep the last selection when every occurrence is already selected.
       vim.g.VM_notify_previously_selected = 2
