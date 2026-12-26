@@ -1,3 +1,5 @@
+local jump = require("config.jump-buffers").confirm
+
 return {
   {
     "folke/snacks.nvim",
@@ -53,7 +55,13 @@ return {
           },
         },
         sources = {
-          lsp_implementations = { focus = "list" },
+          lsp_definitions = { confirm = jump },
+          lsp_declarations = { confirm = jump },
+          lsp_type_definitions = { confirm = jump },
+          lsp_implementations = { focus = "list", confirm = jump },
+          lsp_references = { confirm = jump },
+          lsp_incoming_calls = { confirm = jump },
+          lsp_outgoing_calls = { confirm = jump },
           files = {
             hidden = true,
             ignored = true,
@@ -62,6 +70,8 @@ return {
           grep = {
             hidden = true,
             ignored = false,
+            regex = false,
+            toggles = { regex = { icon = "Regex", value = true } },
           },
         },
       },

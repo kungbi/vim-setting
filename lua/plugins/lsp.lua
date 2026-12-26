@@ -31,6 +31,7 @@ return {
         },
         ["*"] = {
           keys = {
+            { "gD", function() Snacks.picker.lsp_declarations() end, desc = "Goto Declaration" },
             { "gr", false },
             { "grr", function() Snacks.picker.lsp_references() end, desc = "References" },
           },

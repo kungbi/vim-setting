@@ -19,7 +19,9 @@ local function goto_type(buf, win, source, client, params, parser)
     if not api.nvim_win_is_valid(source) or api.nvim_win_get_buf(source) ~= source_buf then return end
     if api.nvim_win_is_valid(win) then api.nvim_win_close(win, true) end
     api.nvim_set_current_win(source)
-    util.show_document(location, client.offset_encoding, { focus = true })
+    require("config.jump-buffers").track(source, function()
+      util.show_document(location, client.offset_encoding, { focus = true })
+    end)
   end
   local function workspace_type()
     client:request("workspace/symbol", { query = name }, function(err, symbols)

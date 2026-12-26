@@ -1,6 +1,10 @@
 -- Keymaps are automatically loaded on the VeryLazy event
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
+local jumps = require("config.jump-buffers")
+vim.keymap.set("n", "<C-o>", jumps.back, { desc = "Jump back and close temporary sources" })
+vim.keymap.set("n", "<C-i>", jumps.forward, { desc = "Jump forward and reopen sources" })
+
 vim.keymap.set("n", "0", "^", { desc = "Go to first non-blank character" })
 vim.keymap.set("n", "^", "0", { desc = "Go to start of line" })
 vim.keymap.set("n", "<M-j>", ":m+1<CR>==", { desc = "Move line down" })

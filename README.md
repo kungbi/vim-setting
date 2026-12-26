@@ -42,6 +42,36 @@ leave Insert mode, and when you return to Neovim in Normal mode. Switching
 windows while typing in Insert mode preserves your input language. Enable an
 English keyboard such as ABC in macOS settings. No extra utility is required.
 
+### Sharing a Kotlin language server
+
+Use `~/.config/nvim/kotlin-workspaces.json` to group independent Gradle builds
+in the same Neovim session. Each key is a common parent directory. List the
+Gradle project roots relative to that directory, including nested paths.
+
+```json
+{
+  "~/code/backend": ["payments/api", "payments/worker", "accounts/auth"]
+}
+```
+
+The directory where you run `nvim` determines which listed builds share a
+server. With the example above, starting in `~/code/backend` or a parent
+directory shares all three builds. Starting in `payments` shares only `api`
+and `worker`. Starting in `payments/api` uses just that project.
+
+The first Kotlin file in scope starts the shared server. Changing directories
+with `:cd` leaves the scope unchanged. Files outside it, unlisted projects,
+and groups with fewer than two available builds use their usual project roots.
+Use separate keys for independent groups and list each project only once.
+The file is local and ignored by Git.
+
+Restart Neovim after changing the list. Open a Kotlin file in each project
+and run `:checkhealth vim.lsp` to check the client IDs and roots.
+While Kotlin imports projects, the statusline shows finished Gradle builds
+such as `Gradle 2/19`. Failed builds count as finished and are flagged
+separately. The counter disappears when import ends. Indexing can continue
+afterward. Use `:KotlinBuildLog` to see the individual build messages.
+
 ### Check which Neovim starts
 
 The shell chooses the executable before this configuration loads. Cloning this
@@ -113,6 +143,19 @@ its version. A `-dev` version identifies a development build.
 | [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) | Seamless tmux/nvim pane navigation |
 
 ## Key Mappings
+
+### Project search
+
+`Space /` searches for literal text by default. Type `Subscription.retrieve(`
+directly. Press `Alt+r` in the search input to toggle regular expressions for
+that search. The title shows `Regex` when regular expressions are enabled.
+
+### Code navigation
+
+When `gd`, `gD`, `gI`, `gy`, or `grr` opens a new file, `Ctrl+O` closes it
+when you jump back to the original file. `Ctrl+I` reopens it at the previous
+cursor position. Files already open, edited, pinned, or visible in another
+window stay open. Jumps within one file work as usual.
 
 ### LazyGit
 

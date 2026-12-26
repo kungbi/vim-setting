@@ -1,4 +1,16 @@
+-- Capture the working directory while Lazy reads the plugin specs. The first
+-- Kotlin buffer may open much later, after a :cd or a project switch.
+local launch_dir = vim.fn.getcwd()
+
 return {
+  {
+    "nvim-lualine/lualine.nvim",
+    opts = function(_, opts)
+      local progress = require("config.kotlin-progress")
+      progress.setup()
+      table.insert(opts.sections.lualine_x, 1, { progress.status, color = "DiagnosticInfo" })
+    end,
+  },
   {
     "mason-org/mason.nvim",
     opts = { ensure_installed = { "kotlin-lsp" } },
@@ -7,7 +19,9 @@ return {
     "AlexandrosAlexiou/kotlin.nvim",
     commit = "1082a1570138fd97f0ad3f28f0f9e830b1989c9e",
     ft = { "kotlin" },
-    init = function() require("config.kotlin-hover") end,
+    init = function()
+      require("config.kotlin-hover")
+    end,
     dependencies = {
       "mason-org/mason.nvim",
       "mason-org/mason-lspconfig.nvim",
@@ -25,6 +39,7 @@ return {
       vim.env.KOTLIN_LSP_DIR = "/opt/homebrew/opt/kotlin-lsp/libexec"
       vim.env.JAVA_HOME = "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
       vim.env.INTELLIJ_DATA_SHARING = "none"
+      require("config.kotlin-workspaces").setup(launch_dir)
       require("kotlin").setup(opts)
       require("config.kotlin-sources").setup()
       require("config.kotlin-hover").setup()
